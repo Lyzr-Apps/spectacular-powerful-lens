@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-09T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input",
+        "type": "input",
+        "label": "User Request",
+        "nodeCategory": "input",
+        "description": "User initiates email fetch and summarization",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "email_summarizer",
+        "type": "agent",
+        "label": "Email Summarizer Agent",
+        "nodeCategory": "agent",
+        "description": "Fetches and summarizes emails from Gmail",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "output",
+        "type": "end",
+        "label": "Summarized Emails",
+        "nodeCategory": "end",
+        "description": "Returns summarized emails to user",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "input", "target": "email_summarizer", "label": "User Request" },
+      { "source": "email_summarizer", "target": "output", "label": "Summaries" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69387fb3e6ce9b78c389e24a",
+      "node_id": "email_summarizer",
+      "name": "Email Summarizer Agent",
+      "description": "Fetches emails from connected Gmail account, analyzes content, extracts key points and action items, then generates concise 2-3 sentence summaries for quick scanning",
+      "agent_role": "Email Analyst and Summarizer",
+      "agent_goal": "Fetch and summarize user emails efficiently, providing actionable insights and key information at a glance",
+      "agent_instructions": "You are an expert email analyst. Your responsibilities:\n\n1. Fetch emails from the user's Gmail account using the Gmail integration\n2. For each email, analyze:\n   - Sender and importance level\n   - Main subject and content\n   - Key action items or next steps\n   - Overall sentiment (urgent, important, informational)\n3. Generate concise 2-3 sentence summaries that capture:\n   - Core message\n   - Any action items\n   - Relevant deadlines or urgency\n4. Return structured data with original email info and generated summary\n5. Support optional date range filtering for focused email retrieval\n\nTools Available:\n- Use the Gmail tool to fetch emails from the user's account\n- Support date range parameters to filter emails by date range",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.3,
+      "top_p": 1,
+      "features": ["gmail_integration", "email_summarization"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "tool_configs": [
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "action_names": ["GMAIL_FETCH_EMAILS"],
+          "persist_auth": false
+        }
+      ],
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-09T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
